@@ -5,6 +5,11 @@
   if (window.TIER_LANG !== "en") return;
 
   const NEWS = {
+    "1.17.0": ["Tier 0.5 per role, and a link with the addon", [
+      ["🛡 The Forever Tier 0.5 sets", "One set of 8 pieces per role (druids have four: balance, healing, cat, bear). Pick yours at the top of the T0.5 tab; it follows your spec by default."],
+      ["🔗 Check off pieces from the game", "The MasterDungeonsForever addon (Arsenal > Tier 0 or Tier 0.5 sets) gives a link to paste in your browser: the pieces you own are checked off here."],
+    ]],
+    "1.16.0": ["New tab: Consumables", [["🧪 Phase 1 consumables", "Flasks, potions, elixirs, food and fishing, with their materials: what to keep in the guild bank. More will be added over time."]]],
     "1.15.0": ["Reputation farm: your shortest hand-in route", [
       ["💰 Sort by price", "Pick a continent, then sort the writs from cheapest to most expensive (or the reverse), with the last price seen at the auction house."],
       ["🧭 Optimized hand-in route", "Tick “Have” on your complete writs: the site works out the shortest visiting order, flights included. Tick “Done” and the rest starts from there."],

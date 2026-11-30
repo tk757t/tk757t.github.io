@@ -64,7 +64,7 @@
   html(".who .brand", '❮ TierTrack ❯ <span style="color:var(--dim);font-weight:500;font-size:13px">· T0 / T0.5 tracker</span>');
   text("#switchBtn", "My characters");
   list(".hero .big .l", ["T0", "T0.5", "Quest chain", "BiS"]);
-  const tabs = { profile: "Profile", quest: "T0.5 quest chain", raids: "Raid attunements", mats: "Materials &amp; gold", farm: "Reputation farm", rank: "Ranking", maj: "WoW updates" };
+  const tabs = { profile: "Profile", quest: "T0.5 quest chain", raids: "Raid attunements", mats: "Materials &amp; gold", farm: "Reputation farm", conso: "Consumables", rank: "Ranking", maj: "WoW updates" };
   Object.keys(tabs).forEach(k => html(`#tabs [data-v="${k}"] .tl`, tabs[k]));
   all("#v-t0 .stack h2, #v-t05 .stack h2", el => { el.textContent = el.textContent === "Bonus de set" ? "Set bonuses" : "Info"; });
   list("#v-quest .stack h2", ["Components", "Required dungeons", "To check in game"]);

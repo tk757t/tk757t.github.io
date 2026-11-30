@@ -125,6 +125,12 @@
       set[k].bonuses = set[k].bonuses.map(b => [b[0], bonus(b[1])]);
       Object.values(set[k].items).forEach(it => { it.fr = it.en; });
     });
+    set.t05.bonuses = set.t05.bonusesEn || set.t05.bonuses;
+    Object.values(set.t05.variants || {}).forEach(v => {
+      v.name = SET_NAMES[cls][1];
+      v.bonuses = v.bonusesEn || v.bonuses;
+      Object.values(v.items).forEach(it => { it.fr = it.en; });
+    });
   });
 
   /* ============ BiS et sources ============ */

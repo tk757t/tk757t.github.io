@@ -2,8 +2,21 @@
 // Règle de version :
 //  - petit changement ou correction : seulement +0.0.1 sur TIER_VERSION (aucune entrée, aucun pop-up) ;
 //  - vraie nouveauté : nouvelle version x.y.0 + une entrée en HAUT de TIER_NEWS (le pop-up s'ouvre alors une fois pour chaque membre).
-window.TIER_VERSION = "1.15.1";
+window.TIER_VERSION = "1.17.0";
 window.TIER_NEWS = [
+  {
+    v: "1.17.0", date: "30/11/2026", title: "T0.5 par rôle et lien avec l'addon",
+    items: [
+      { t: "🛡 Les bons sets T0.5 de Forever", d: "Un set de 8 pièces par rôle (le druide en a quatre : équilibre, soins, félin, ours). Choisis le tien en haut de l'onglet T0.5 ; il suit ta spécialisation par défaut." },
+      { t: "🔗 Coche tes pièces depuis le jeu", d: "L'addon MasterDungeonsForever (Arsenal > Ensembles T0 ou T0.5) donne un lien à coller dans ton navigateur : les pièces que tu possèdes sont cochées ici." },
+    ],
+  },
+  {
+    v: "1.16.0", date: "27/11/2026", title: "Nouvel onglet : Consommables",
+    items: [
+      { t: "🧪 Les consommables de la phase 1", d: "Flacons, potions, élixirs, nourriture et pêche, avec leurs composants : ce qu'il faut avoir dans la banque de guilde. On en ajoutera au fur et à mesure." },
+    ],
+  },
   {
     v: "1.15.0", date: "26/11/2026", title: "Farm réputation : ta tournée de rendu la plus courte",
     items: [

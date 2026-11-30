@@ -195,8 +195,28 @@ function adaptChain(p) {
   return { Q, M, parts: [[c1, sp1], [c2, sp2]] };
 }
 
-function buildCtx(p) {
-  const set = SETS.classes[p.cls];
+/* ============ T0.5 : UN SET PAR RÔLE, ET IMPORT DEPUIS L'ADDON ============ */
+const V05_NAMES = EN
+  ? { balance: "Balance", heal: "Healing", cat: "Feral (cat)", bear: "Feral (bear)", holy: "Holy", prot: "Protection", ret: "Retribution", shadow: "Shadow", elem: "Elemental", enh: "Enhancement", dps: "Damage", all: "" }
+  : { balance: "Équilibre", heal: "Soins", cat: "Farouche (félin)", bear: "Farouche (ours)", holy: "Sacré", prot: "Protection", ret: "Vindicte", shadow: "Ombre", elem: "Élémentaire", enh: "Amélioration", dps: "Dégâts", all: "" };
+// spécialisation choisie sur le site -> set
+const V05_SPEC = {
+  druid: { "Balance": "balance", "Restoration": "heal", "Feral DPS": "cat", "Feral Tank": "bear" },
+  paladin: { "Holy": "holy", "Shockadin": "holy", "Protection": "prot", "Retribution": "ret" },
+  priest: { "Discipline": "holy", "Holy": "holy", "Shadow": "shadow" },
+  shaman: { "Elemental": "elem", "Enhancement": "enh", "Restoration": "heal" },
+  warrior: { "Arms": "dps", "Fury": "dps", "Protection": "prot" },
+};
+function variantKey(p, chosen) {
+  const v = SETS.classes[p.cls].t05.variants;
+  if (chosen && v[chosen]) return chosen;
+  const bySpec = (V05_SPEC[p.cls] || {})[p.spec];
+  return bySpec && v[bySpec] ? bySpec : Object.keys(v)[0];
+}
+
+function buildCtx(p, chosen05) {
+  const v05 = variantKey(p, chosen05), variant = SETS.classes[p.cls].t05.variants[v05];
+  const set = { t0: SETS.classes[p.cls].t0, t05: variant };
   const T0 = ORDER_T0.map(s => { const it = set.t0.items[s]; return { id: s, s: SLOT_FR[s], n: it.fr, fr: it.en, i: it.ilvl, src: T0SRC[s], wh: it.id }; });
   const T05 = ORDER_T05.map(s => {
     const it = set.t05.items[s], step = T05STEP[s];
@@ -207,7 +227,7 @@ function buildCtx(p) {
   const WH0 = {}, WH5 = {};
   T0.forEach(x => WH0[x.id] = x.wh); T05.forEach(x => WH5[x.id] = x.wh);
   const range = (list, k) => { const v = list.map(x => x[k]); return Math.min(...v) + "–" + Math.max(...v); };
-  return { set, T0, T05, WH0, WH5, Q: chain.Q, M: chain.M, parts: chain.parts,
+  return { v05, set, T0, T05, WH0, WH5, Q: chain.Q, M: chain.M, parts: chain.parts,
     nQ: chain.Q.reduce((a, ph) => a + ph[1].length, 0),
     ilvl0: range(Object.values(set.t0.items), "ilvl"), req0: range(Object.values(set.t0.items), "req"),
     ilvl5: range(Object.values(set.t05.items), "ilvl") };
@@ -485,7 +505,9 @@ function render() {
 
   const c5 = T05.filter(p => st.t05[p.id]).length;
   const allSteps = Q.flatMap(x => x[1]);
-  $("t05list").innerHTML = T05.map(p => `<div class="piece ${st.t05[p.id] ? "done" : ""}" data-k="t05" data-id="${p.id}" style="--q:${p.q === "epic" ? "#c27cff" : "#4a9dff"}">
+  const roles = Object.keys(SETS.classes[profile.cls].t05.variants);
+  const tabs = roles.length > 1 ? `<div class="v05">${roles.map(k => `<button type="button" class="v05b ${k === ctx.v05 ? "on" : ""}" data-v05="${k}">${V05_NAMES[k]}</button>`).join("")}</div>` : "";
+  $("t05list").innerHTML = tabs + T05.map(p => `<div class="piece ${st.t05[p.id] ? "done" : ""}" data-k="t05" data-id="${p.id}" style="--q:${p.q === "epic" ? "#c27cff" : "#4a9dff"}">
     <div class="box">✓</div><div class="slot">${p.s}</div><div class="pi"><div class="pn">${aItem(p.wh, esc(p.n))}</div><div class="pm">${EN ? "" : esc(p.fr) + " · "}<b>${p.src.replace(/« ([^»]+) »/, (m, n) => { const q = allSteps.find(s => s.n === n.trim()); const qi = q && questInfo(q.id); return qi ? "« " + aForeverQuest(qi.id, n) + " »" : m; })}</b></div></div><div class="il">${p.i}</div></div>`).join("");
   $("t05sum").textContent = c5 + L(" / 8 pièces", " / 8 pieces"); $("t05bon").innerHTML = bonusHTML(ctx.set.t05.bonuses, c5); $("hT05").textContent = c5 + "/8";
 
@@ -642,8 +664,9 @@ document.addEventListener("visibilitychange", () => { if (document.hidden && dir
 
 /* ============ FICHE D'UN MEMBRE (lecture seule) ============ */
 function memberHTML(p, state) {
-  const c = CLASSES[p.cls], x = buildCtx(p);
+  const c = CLASSES[p.cls];
   const s = Object.assign(emptyState(), state || {});
+  const x = buildCtx(p, s.v05);
   const c0 = x.T0.filter(t => s.t0[t.id]).length, c5 = x.T05.filter(t => s.t05[t.id]).length;
   const cq = x.Q.flatMap(ph => ph[1]).filter(t => s.q[t.id]).length;
   const pct = Math.round((c0 + c5 + cq) / MAX_POINTS * 100);
@@ -967,7 +990,7 @@ async function startSession(name, cls, faction) {
 
 function enterApp() {
   openSteps.clear(); // les étapes déroulées ne suivent pas d'un personnage à l'autre
-  ctx = buildCtx(profile);
+  ctx = buildCtx(profile, st.v05);
   renderHeader();
   show("app");
   render();
@@ -978,11 +1001,64 @@ function enterApp() {
   $("savePanel").hidden = guest;
   renderGuestBar();
   const home = document.querySelector('#tabs [data-v="' + (guest ? "t0" : "profile") + '"]'); if (home) home.click(); // le Profil est la page d'accueil (T0 en mode visite)
+  applyImport();
+}
+
+// L'addon MasterDungeonsForever donne un lien « #mdf=classe;ids T0;ids T0.5 » des pièces possédées (rien n'est envoyé
+// à un serveur : ce qui suit le # reste dans le navigateur). On coche ces pièces, sans jamais en décocher.
+function readImport() {
+  const m = location.hash.match(/^#mdf=([a-z]+);([0-9,]*);([0-9,]*)$/);
+  if (!m) return;
+  try { sessionStorage.setItem("tier-mdf", m.slice(1).join(";")); } catch (_) {}
+  history.replaceState(null, "", location.pathname + location.search);
+}
+function importNotice(text) {
+  const t = $("updateToast");
+  t.innerHTML = `<div class="toast-msg"><b>MasterDungeonsForever</b><span>${esc(text)}</span></div><div class="toast-btns"><button class="cta" id="mdfOk">OK</button></div>`;
+  t.hidden = false;
+  $("mdfOk").onclick = () => { t.hidden = true; };
+}
+function applyImport() {
+  let raw = null;
+  try { raw = sessionStorage.getItem("tier-mdf"); } catch (_) {}
+  if (!raw || !profile || !ctx) return;
+  const [cls, t0, t05] = raw.split(";");
+  if (!SETS.classes[cls]) return;
+  if (cls !== profile.cls) {
+    importNotice(L("Les pièces viennent d'un autre personnage (" + CLASSES[cls].fr + ") : ouvre un personnage de cette classe pour les cocher.",
+      "These pieces come from another class (" + CLASSES[cls].fr + "): open a character of that class to check them off."));
+    return;
+  }
+  try { sessionStorage.removeItem("tier-mdf"); } catch (_) {}
+  const ids = x => new Set((x || "").split(",").filter(Boolean).map(Number));
+  const have0 = ids(t0), have05 = ids(t05);
+  let added = 0;
+  const check = (box, slot) => { if (!st[box][slot]) { st[box][slot] = true; added++; } };
+  ctx.T0.forEach(p => { if (have0.has(p.wh)) check("t0", p.id); });
+  // le set T0.5 affiché devient celui dont le plus de pièces sont possédées
+  let best = null, most = 0;
+  Object.entries(SETS.classes[cls].t05.variants).forEach(([key, v]) => {
+    const found = Object.entries(v.items).filter(([, it]) => have05.has(it.id));
+    found.forEach(([slot]) => check("t05", slot));
+    if (found.length > most) { best = key; most = found.length; }
+  });
+  if (best && best !== ctx.v05) { st.v05 = best; ctx = buildCtx(profile, best); renderHeader(); }
+  render();
+  updateBisStat();
+  importNotice(L(added + " pièce(s) cochée(s) d'après ton addon.", added + " piece(s) checked from your addon."));
 }
 
 /* ============ ÉVÉNEMENTS ============ */
 document.addEventListener("click", e => {
   if (!profile || $("screen-app").hidden) return;
+  const role = e.target.closest("[data-v05]");
+  if (role) {
+    st.v05 = role.dataset.v05;
+    ctx = buildCtx(profile, st.v05);
+    renderHeader();
+    render();
+    return;
+  }
   if (e.target.closest("a,input,button")) return;
   const stepEl = e.target.closest("[data-step]");
   if (stepEl && !e.target.closest("[data-k]") && !e.target.closest(".step-detail")) {
@@ -1138,6 +1214,8 @@ window.addEventListener("online", checkUpdate);
 setTimeout(checkUpdate, 2 * 60 * 1000);
 
 /* ============ DÉMARRAGE ============ */
+readImport();
+window.addEventListener("hashchange", () => { readImport(); if (profile && !$("screen-app").hidden) applyImport(); });
 buildLogin();
 (function boot() {
   const g = readGuest(); // la visite continue après un rechargement (changement de langue…)

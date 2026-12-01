@@ -252,19 +252,32 @@
     "Bois de la pénombre": ["Duskwood", "On foot through Deadwind Pass."],
     "Vallée de Strangleronce": ["Stranglethorn Vale", "On foot from Duskwood, or fly to Grom'gol."],
   };
+  const ALLY_HOW = {
+    "Gangrebois": "Flight: Talonbranch Glade.", "Reflet-de-Lune": "Flight: Moonglade.", "Azshara": "Flight: Talrendis Point.", "Orneval": "Flight: Astranaar.",
+    "Les Serres-Rocheuses": "Flight: Stonetalon Peak.", "Désolace": "Flight: Nijel's Point.", "Féralas": "Flight: Thalanaar or Feathermoon.", "Mille pointes": "On foot from Thalanaar or Tanaris.",
+    "Marécage d'Âprefange": "Flight: Theramore.", "Maleterres de l'ouest": "Flight: Chillwind Camp.", "Maleterres de l'est": "Flight: Light's Hope Chapel.", "Les Hinterlands": "Flight: Aerie Peak.",
+    "Contreforts de Hautebrande": "Flight: Southshore.", "Montagnes d'Alterac": "On foot from Southshore.", "Hautes-terres d'Arathi": "Flight: Refuge Pointe.", "Les Paluns": "Flight: Menethil Harbor.",
+    "Terres ingrates": "On foot from Thelsamar (Loch Modan).", "Steppes Ardentes": "Flight: Morgan's Vigil.", "Riverglades": "Flight: Farholde Keep.",
+    "Marais des Chagrins": "On foot from Darkshire through Deadwind Pass.", "Terres foudroyées": "Flight: Nethergarde Keep.", "Défilé de Deuillevent": "On foot from Darkshire.",
+    "Bois de la pénombre": "Flight: Darkshire.", "Vallée de Strangleronce": "On foot from Duskwood, or fly to Booty Bay.",
+  };
   (window.TIER_FARM || []).forEach(R => {
     if (R.id === "dsl") R.name = "Durotar Supply and Logistics";
+    const ally = R.id === "aca";
+    if (ally) R.name = "Azeroth Commerce Authority";
     R.writs.forEach(w => {
       w.n = N.farmItems[w.i] || w.n;
       w.p = w.p.split(" / ").map(p => PROF[p] || p).join(" / ");
     });
     R.writs.sort((a, b) => a.p.localeCompare(b.p, "en") || b.r - a.r || a.n.localeCompare(b.n, "en"));
     R.routes.forEach(c => {
-      if (c.id === "kal") c.start = "Start in Orgrimmar. Loop: north-east, then north, then down the west side and back through the south-east. Finish with your hearthstone.";
+      if (!ally && c.id === "kal") c.start = "Start in Orgrimmar. Loop: north-east, then north, then down the west side and back through the south-east. Finish with your hearthstone.";
       if (c.id === "ek") { c.name = "Eastern Kingdoms"; c.start = "Start in Undercity. Work your way from north to south; at the end, the Grom'gol zeppelin takes you back to Orgrimmar or Undercity."; }
+      if (ally) c.start = c.id === "kal" ? "Start in Auberdine (boat from Menethil Harbor). Loop: north, then east, down the west side and back through the south-east. Finish with your hearthstone."
+        : "Start in Stormwind. Work your way from north to south; finish with your hearthstone.";
       c.zones.forEach(z => {
         const t = ZONES[z.name];
-        if (t) { z.name = t[0]; z.how = t[1]; }
+        if (t) { z.how = (ally && ALLY_HOW[z.name]) || t[1]; z.name = t[0]; }
         z.npcs.forEach(n => { n.name = N.farmNpcs[n.id] || n.name; });
       });
     });

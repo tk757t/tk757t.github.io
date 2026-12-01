@@ -5,6 +5,9 @@
   if (window.TIER_LANG !== "en") return;
 
   const NEWS = {
+    "1.18.0": ["Reputation farm for the Alliance", [
+      ["🦁 Azeroth Commerce Authority", "In the Reputation farm tab: the Alliance Craftsman's Writs, routes starting from Auberdine and Stormwind, and the Alliance flight points."],
+    ]],
     "1.17.0": ["Tier 0.5 per role, and a link with the addon", [
       ["🛡 The Forever Tier 0.5 sets", "One set of 8 pieces per role (druids have four: balance, healing, cat, bear). Pick yours at the top of the T0.5 tab; it follows your spec by default."],
       ["🔗 Check off pieces from the game", "The MasterDungeonsForever addon (Arsenal > Tier 0 or Tier 0.5 sets) gives a link to paste in your browser: the pieces you own are checked off here."],

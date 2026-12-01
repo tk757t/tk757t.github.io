@@ -2,8 +2,14 @@
 // Règle de version :
 //  - petit changement ou correction : seulement +0.0.1 sur TIER_VERSION (aucune entrée, aucun pop-up) ;
 //  - vraie nouveauté : nouvelle version x.y.0 + une entrée en HAUT de TIER_NEWS (le pop-up s'ouvre alors une fois pour chaque membre).
-window.TIER_VERSION = "1.17.0";
+window.TIER_VERSION = "1.18.0";
 window.TIER_NEWS = [
+  {
+    v: "1.18.0", date: "01/12/2026", title: "Farm réputation pour l'Alliance",
+    items: [
+      { t: "🦁 Administration commerciale d'Azeroth", d: "Dans l'onglet Farm réputation : les commissions d'artisan côté Alliance, les tournées au départ d'Auberdine et de Hurlevent et les points de vol Alliance." },
+    ],
+  },
   {
     v: "1.17.0", date: "30/11/2026", title: "T0.5 par rôle et lien avec l'addon",
     items: [

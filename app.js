@@ -738,6 +738,15 @@ async function loadRanking(box) {
 
 /* ============ BIS (Best in Slot par classe et spécialisation) ============ */
 // « v » : le BiS de l'emplacement a changé, sa case repart de zéro (l'ancienne reste enregistrée)
+// les meilleurs enchantements d'un emplacement (enchants.js), trois au plus
+function enchantBlock(cls, spec, slot) {
+  const E = window.TIER_ENCHANTS, keys = E && E.specs[cls] && E.specs[cls][spec] && E.specs[cls][spec][slot];
+  if (!keys) return "";
+  return `<details class="bis-alt bis-ench"><summary>＋ ${L("Meilleurs enchantements", "Best enchants")} (${keys.length})</summary>${keys.map((k, i) => {
+    const [fr, en, textFr, textEn, ic] = E.info[k], kind = k[0] === "s" ? "spell" : "item";
+    return `<div class="alt">${iconImg(ic, 22)}<div class="bis-col"><a href="${WHL}${kind}=${k.slice(1)}" target="_blank" rel="noopener">${i + 1}. ${esc(L(fr, en))}</a><div class="ench-fx">${esc(L(textFr, textEn))}</div></div></div>`;
+  }).join("")}</details>`;
+}
 const bisKey = (spec, slot, d) => spec + "|" + slot + (d && d.v ? "|" + d.v : "");
 const itemInfo = id => (BIS && BIS.items[id]) || ["#" + id, 1, "", 0];
 const iconImg = (ic, px) => ic ? `<img class="it-ico" src="https://wow.zamimg.com/images/wow/icons/medium/${ic}.jpg" width="${px}" height="${px}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : "";
@@ -811,6 +820,7 @@ function renderBis() {
     ${slots.map(([slot, d]) => { const k = bisKey(profile.spec, slot, d), ok = !!st.bis[k];
       return `<div class="bis-row ${ok ? "done" : ""}" data-bis="${esc(k)}"><div class="bis-top"><div class="box">✓</div><div class="slot">${BIS_SLOT_FR[slot] || slot}</div>
         <div class="bis-col"><div class="bis-main">${itemLine(d.p, true)}</div>${srcBlock(d.p, slot)}</div></div>
+        ${enchantBlock(profile.cls, profile.spec, slot)}
         ${d.a.length ? `<details class="bis-alt"><summary>${d.a.length} alternative${d.a.length > 1 ? "s" : ""} ${L("et comment les obtenir", "and how to get them")}</summary>${d.a.map(id => `<div class="alt"><div class="alt-l">${itemLine(id, false)}</div>${srcBlock(id, slot)}</div>`).join("")}</details>` : ""}</div>`; }).join("")}`;
   try { window.$WowheadPower && $WowheadPower.refreshLinks(); } catch (_) {}
 }

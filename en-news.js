@@ -5,6 +5,9 @@
   if (window.TIER_LANG !== "en") return;
 
   const NEWS = {
+    "1.20.0": ["Best enchants", [
+      ["✨ Enchants in the BiS tab", "Under each slot, “＋ Best enchants”: up to three picks for your specialization, with their effect (from the Wowhead Forever guides), latest armor kits included."],
+    ]],
     "1.19.0": ["BiS lists and consumables by spec, from Wowhead", [
       ["🎯 BiS lists rebuilt", "They now follow the Wowhead Forever guides (Feral DPS and Shockadin keep the former list). Items with stats the spec cannot use (intellect for a druid tank, for instance) are removed. When the BiS of a slot changes, its box starts unchecked: check it again if you own the new piece."],
       ["🧪 Consumables by specialization", "In the Consumables tab: suggested flask, elixirs, food and weapon item for every spec. The Food section only keeps raid meals."],

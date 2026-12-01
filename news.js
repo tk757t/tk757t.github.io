@@ -2,8 +2,14 @@
 // Règle de version :
 //  - petit changement ou correction : seulement +0.0.1 sur TIER_VERSION (aucune entrée, aucun pop-up) ;
 //  - vraie nouveauté : nouvelle version x.y.0 + une entrée en HAUT de TIER_NEWS (le pop-up s'ouvre alors une fois pour chaque membre).
-window.TIER_VERSION = "1.19.0";
+window.TIER_VERSION = "1.20.0";
 window.TIER_NEWS = [
+  {
+    v: "1.20.0", date: "01/12/2026", title: "Les meilleurs enchantements",
+    items: [
+      { t: "✨ Enchantements dans l'onglet BiS", d: "Sous chaque emplacement, « ＋ Meilleurs enchantements » : jusqu'à trois choix pour ta spécialisation, avec leur effet (d'après les guides Wowhead Forever), derniers renforts d'armure compris." },
+    ],
+  },
   {
     v: "1.19.0", date: "01/12/2026", title: "BiS et consommables par spé, d'après Wowhead",
     items: [

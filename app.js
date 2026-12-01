@@ -737,7 +737,8 @@ async function loadRanking(box) {
 }
 
 /* ============ BIS (Best in Slot par classe et spécialisation) ============ */
-const bisKey = (spec, slot) => spec + "|" + slot;
+// « v » : le BiS de l'emplacement a changé, sa case repart de zéro (l'ancienne reste enregistrée)
+const bisKey = (spec, slot, d) => spec + "|" + slot + (d && d.v ? "|" + d.v : "");
 const itemInfo = id => (BIS && BIS.items[id]) || ["#" + id, 1, "", 0];
 const iconImg = (ic, px) => ic ? `<img class="it-ico" src="https://wow.zamimg.com/images/wow/icons/medium/${ic}.jpg" width="${px}" height="${px}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : "";
 const aForever = (id, html) => `<a href="${WHL}item=${id}" target="_blank" rel="noopener">${html}</a>`;
@@ -784,7 +785,7 @@ function bisSlots(cls, spec) {
   const d = specList(cls)[spec];
   return d ? BIS_ORDER.filter(s => d.slots[s]).map(s => [s, d.slots[s]]) : [];
 }
-function bisDone(state, spec, slots) { return slots.filter(([s]) => state.bis && state.bis[bisKey(spec, s)]).length; }
+function bisDone(state, spec, slots) { return slots.filter(([s, d]) => state.bis && state.bis[bisKey(spec, s, d)]).length; }
 function updateBisStat() {
   const slots = profile && profile.spec ? bisSlots(profile.cls, profile.spec) : [];
   $("hBis").textContent = slots.length ? bisDone(st, profile.spec, slots) + "/" + slots.length : "—";
@@ -807,7 +808,7 @@ function renderBis() {
   box.innerHTML = `${pills}
     <div class="phase" style="margin-top:14px"><span>BiS — ${esc(specs[profile.spec].fr)}</span><span>${done} / ${slots.length}</span></div>
     <div class="bar ${done === slots.length ? "ok" : ""}" style="margin-bottom:10px"><i style="width:${pct}%"></i></div>
-    ${slots.map(([slot, d]) => { const k = bisKey(profile.spec, slot), ok = !!st.bis[k];
+    ${slots.map(([slot, d]) => { const k = bisKey(profile.spec, slot, d), ok = !!st.bis[k];
       return `<div class="bis-row ${ok ? "done" : ""}" data-bis="${esc(k)}"><div class="bis-top"><div class="box">✓</div><div class="slot">${BIS_SLOT_FR[slot] || slot}</div>
         <div class="bis-col"><div class="bis-main">${itemLine(d.p, true)}</div>${srcBlock(d.p, slot)}</div></div>
         ${d.a.length ? `<details class="bis-alt"><summary>${d.a.length} alternative${d.a.length > 1 ? "s" : ""} ${L("et comment les obtenir", "and how to get them")}</summary>${d.a.map(id => `<div class="alt"><div class="alt-l">${itemLine(id, false)}</div>${srcBlock(id, slot)}</div>`).join("")}</details>` : ""}</div>`; }).join("")}`;
@@ -818,7 +819,7 @@ function bisReadonly(cls, spec, state) {
   if (!slots.length) return "";
   const done = bisDone(state, spec, slots);
   return `<div class="phase" style="margin-top:16px"><span>BiS — ${esc(specFr(cls, spec))}</span><span>${done}/${slots.length}</span></div>
-    <div class="m-bis">${slots.map(([slot, d]) => { const ok = state.bis && state.bis[bisKey(spec, slot)];
+    <div class="m-bis">${slots.map(([slot, d]) => { const ok = state.bis && state.bis[bisKey(spec, slot, d)];
       return `<div class="piece ${ok ? "done" : ""}"><div class="box">✓</div><div class="slot">${BIS_SLOT_FR[slot] || slot}</div><div class="pi bis-main">${itemLine(d.p, false)}</div></div>`; }).join("")}</div>`;
 }
 
@@ -1000,17 +1001,29 @@ function enterApp() {
   document.querySelector('#tabs [data-v="profile"]').hidden = guest;
   $("savePanel").hidden = guest;
   renderGuestBar();
-  const home = document.querySelector('#tabs [data-v="' + (guest ? "t0" : "profile") + '"]'); if (home) home.click(); // le Profil est la page d'accueil (T0 en mode visite)
+  const home = document.querySelector('#tabs [data-v="' + (guest ? "t0" : "profile") + '"]');   if (home) home.click(); // le Profil est la page d'accueil (T0 en mode visite)
+  openAsked();
   applyImport();
 }
 
 // L'addon MasterDungeonsForever donne un lien « #mdf=classe;ids T0;ids T0.5 » des pièces possédées (rien n'est envoyé
 // à un serveur : ce qui suit le # reste dans le navigateur). On coche ces pièces, sans jamais en décocher.
 function readImport() {
+  // « #raids » (lien de l'addon) : ouvrir l'onglet Préparations raids une fois le personnage choisi
+  if (location.hash === "#raids") {
+    try { sessionStorage.setItem("tier-open", "raids"); } catch (_) {}
+    history.replaceState(null, "", location.pathname + location.search);
+  }
   const m = location.hash.match(/^#mdf=([a-z]+);([0-9,]*);([0-9,]*)$/);
   if (!m) return;
   try { sessionStorage.setItem("tier-mdf", m.slice(1).join(";")); } catch (_) {}
   history.replaceState(null, "", location.pathname + location.search);
+}
+function openAsked() {
+  let v = null;
+  try { v = sessionStorage.getItem("tier-open"); sessionStorage.removeItem("tier-open"); } catch (_) {}
+  const tab = v && document.querySelector('#tabs [data-v="' + v + '"]');
+  if (tab) tab.click();
 }
 function importNotice(text) {
   const t = $("updateToast");

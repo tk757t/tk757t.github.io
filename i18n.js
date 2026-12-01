@@ -82,8 +82,8 @@
   text("#delChar", "Delete my character");
 
   // BiS, profil, classement
-  html("#v-bis h2", "Best in Slot <small>Pre Raid Forever lists · choose your specialization</small>");
-  text("#v-bis .panel > .chk", "Click a row to check it off once you own the BiS for that slot. Names, icons and item levels: Wowhead Forever. BiS choices: Forever “Pre Raid” lists (wowtbc.gg), to be confirmed in game.");
+  html("#v-bis h2", "Best in Slot <small>Wowhead Forever guides · choose your specialization</small>");
+  text("#v-bis .panel > .chk", "Click a row to check it off once you own the BiS for that slot. Names, icons and item levels: Wowhead Forever. BiS choices: Wowhead Forever guides (Feral DPS and Shockadin: the former “Pre Raid” lists), to be confirmed in game.");
   html("#v-profile h2", "My characters <small>specialization, switching character</small>");
   text("#v-profile .chk", "Add several characters and set their specialization: the BiS lists depend on it. Each character keeps its own progress.");
   html("#v-rank h2", "T0 / T0.5 ranking <small>most advanced on top</small>");

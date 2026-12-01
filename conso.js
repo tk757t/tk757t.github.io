@@ -44,11 +44,10 @@
     { title: ["🗡️ Voleurs et druides", "🗡️ Rogues and druids"], items: [
       one(7676, "Thé de chardon", "Thistle Tea", ["Chardonnier, Eau de source", "Swiftthistle, Refreshing Spring Water"]),
     ] },
-    { title: ["🍖 Nourriture", "🍖 Food"], items: [
-      one(13928, "Calmar grillé", "Grilled Squid", ["1 % de crit", "1% crit"]),
-      one(13931, "Soupe de lutjan nagenuit", "Nightfin Soup", ["22 aux dégâts des sorts", "22 spell damage"]),
-      { n: [[13932, "Saumon solécaille poché", "Poached Sunscale Salmon"], [0, "Steak de barracuda", "Barracuda Steak"]], d: ["40 d'AP", "40 AP"] },
-      { n: [[13933, "Ragoût de homard", "Lobster Stew"], [13935, "Pain de saumon", "Baked Salmon"]], d: ["28 aux dégâts des sorts", "28 spell damage"] },
+    { title: ["🍖 Nourriture de raid", "🍖 Raid food"], items: [
+      one(238637, "Prowler Steak", "Prowler Steak", ["25 de Force, 10 d'Endurance", "25 Strength, 10 Stamina"]),
+      one(238638, "Filet o' Flank", "Filet o' Flank", ["25 d'Agilité, 10 d'Endurance", "25 Agility, 10 Stamina"]),
+      one(238639, "Sunrise Omelette", "Sunrise Omelette", ["10 d'Endurance, 25 aux dégâts des sorts, 55 aux soins", "10 Stamina, 25 spell damage, 55 healing"]),
       one(21023, "Pyro-côtelettes de chimaerok", "Dirge's Kickin' Chimaerok Chops", ["25 d'Endurance", "25 Stamina"]),
     ] },
     { title: ["🎣 Pêche utile aux raids", "🎣 Fishing for raids"], items: [
@@ -59,9 +58,15 @@
 
   const name = ([id, fr, en]) => (id ? `<a href="${WH}${id}" target="_blank" rel="noopener">${L(fr, en)}</a>` : L(fr, en));
   const line = i => `<li><b>${i.n.map(name).join(L(" et ", " and "))}</b>${i.tag ? ` <small>(${t(i.tag)})</small>` : ""}<span>${t(i.d)}</span></li>`;
+  // par spé (conso-spec.js, les listes de l'addon) : repliées au départ
+  const specLine = i => `<li><b>${t(i.spec)}</b><span>${i.n.map(name).join(" · ")}</span></li>`;
+  const SPEC = window.TIER_CONSO_SPEC || [];
 
   box.innerHTML = `<div class="panel"><h2>${L("Consommables", "Consumables")} <small>${L("les consommables de la phase 1 et leurs composants", "phase 1 consumables and their materials")}</small></h2>
     <div class="chk warn">🏦 <b>${L("À avoir dans la banque de guilde", "To keep in the guild bank")}</b> · ${L("on ajoutera des consommables au fur et à mesure.", "more consumables will be added over time.")}</div>
     ${DATA.map(s => `<details class="maj" open><summary><b>${t(s.title)}</b><span class="maj-tag">${s.items.length}</span></summary>
-      <div class="maj-body"><ul class="conso">${s.items.map(line).join("")}</ul></div></details>`).join("")}</div>`;
+      <div class="maj-body"><ul class="conso">${s.items.map(line).join("")}</ul></div></details>`).join("")}
+    <div class="chk info">${L("Consommables conseillés par spécialisation (flacon, élixirs, nourriture, arme), d'après les guides Wowhead Forever. Mêmes listes que l'addon MasterDungeonsForever, à confirmer en jeu.", "Suggested consumables by specialization (flask, elixirs, food, weapon), from the Wowhead Forever guides. Same lists as the MasterDungeonsForever addon, to be confirmed in game.")}</div>
+    ${SPEC.map(s => `<details class="maj"><summary><b>${t(s.title)}</b><span class="maj-tag">${s.items.length}</span></summary>
+      <div class="maj-body"><ul class="conso">${s.items.map(specLine).join("")}</ul></div></details>`).join("")}</div>`;
 })();

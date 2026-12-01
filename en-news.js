@@ -5,6 +5,10 @@
   if (window.TIER_LANG !== "en") return;
 
   const NEWS = {
+    "1.19.0": ["BiS lists and consumables by spec, from Wowhead", [
+      ["🎯 BiS lists rebuilt", "They now follow the Wowhead Forever guides (Feral DPS and Shockadin keep the former list). Items with stats the spec cannot use (intellect for a druid tank, for instance) are removed. When the BiS of a slot changes, its box starts unchecked: check it again if you own the new piece."],
+      ["🧪 Consumables by specialization", "In the Consumables tab: suggested flask, elixirs, food and weapon item for every spec. The Food section only keeps raid meals."],
+    ]],
     "1.18.0": ["Reputation farm for the Alliance", [
       ["🦁 Azeroth Commerce Authority", "In the Reputation farm tab: the Alliance Craftsman's Writs, routes starting from Auberdine and Stormwind, and the Alliance flight points."],
     ]],

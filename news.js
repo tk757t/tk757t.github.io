@@ -2,8 +2,15 @@
 // Règle de version :
 //  - petit changement ou correction : seulement +0.0.1 sur TIER_VERSION (aucune entrée, aucun pop-up) ;
 //  - vraie nouveauté : nouvelle version x.y.0 + une entrée en HAUT de TIER_NEWS (le pop-up s'ouvre alors une fois pour chaque membre).
-window.TIER_VERSION = "1.18.0";
+window.TIER_VERSION = "1.19.0";
 window.TIER_NEWS = [
+  {
+    v: "1.19.0", date: "01/12/2026", title: "BiS et consommables par spé, d'après Wowhead",
+    items: [
+      { t: "🎯 Listes BiS refaites", d: "Elles suivent maintenant les guides Wowhead Forever (Féral DPS et Shockadin gardent l'ancienne liste). Les objets avec des statistiques inutiles à la spé (de l'intelligence pour un tank druide, par exemple) sont retirés. Quand le BiS d'un emplacement change, sa case repart de zéro : recoche-la si tu possèdes la nouvelle pièce." },
+      { t: "🧪 Consommables par spécialisation", d: "Dans l'onglet Consommables : flacon, élixirs, nourriture et arme conseillés pour chaque spé. La section Nourriture ne garde que les plats de raid." },
+    ],
+  },
   {
     v: "1.18.0", date: "01/12/2026", title: "Farm réputation pour l'Alliance",
     items: [

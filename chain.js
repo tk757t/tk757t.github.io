@@ -47,7 +47,7 @@ window.TIER_CHAIN = {
      "n": "Un marchand à éclipses",
      "id2": "8928",
      "loc": "Vi'el (diablotin) · entrée des Gorges des Murmures sombres",
-     "req": "Obtenir la Bâtonnet élémentaire de corruption (~40 po ?)"
+     "req": "Acheter le Bâtonnet élémentaire de corruption (40 po)"
     },
     {
      "id": "q7",

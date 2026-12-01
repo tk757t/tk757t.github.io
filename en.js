@@ -32,7 +32,7 @@
     "Grand éclat brillant": "Large Brilliant Shard",
     "Incendicite d'Incendius": "Incendicite of Incendius",
     "Braise du prophète ardent": "Ember of Emberseer",
-    "Cendre d'Asharell": "Cinder of Cynders",
+    "Cendre d'Asharell": "Ash of Asharell",
     "Brasero béni (Aube d'argent Honoré)": "Hallowed Brazier (Argent Dawn Honored)",
     "Relique de Brise-stellaire": "Starbreeze Village Relic",
     "Restes druidiques": "Druidical Remains",
@@ -52,7 +52,7 @@
     q3: ["The Ectoplasmic Distiller", "Mux · Gadgetzan", "1 Delicate Arcanite Converter, 4 Greater Eternal Essence, 10 Stonescale Oil, 25 Volcanic Ash, 40 g"],
     q4: ["Hunting for Ectoplasm", "Silithus · Winterspring · Eastern Plaguelands", "12 Scorched Ectoplasm (Silithus) + 12 Frozen (Winterspring) + 12 Stable (Eastern Plaguelands)"],
     q5: ["A Portable Power Source", "Magma Lord Bokk · Burning Steppes", "Bring a Magma Core back to Mux"],
-    q6: ["A Shifty Merchant", "Vi'el (imp) · entrance of Darkwhisper Gorge", "Get the Fel Elemental Rod (~40 g?)"],
+    q6: ["A Shifty Merchant", "Vi'el (imp) · entrance of Darkwhisper Gorge", "Buy the Fel Elemental Rod (40 g)"],
     q7: ["Return to {npcName}", "{npc}", "Bring back the ghost revealer"],
     q8: ["Just Compensation", "{npc}", "T0 Waist + T0 Hands"],
     q9: ["In Search of Anthion", "Stratholme gate · Eastern Plaguelands", "Ghost revealer; find Anthion Harmon"],
@@ -65,7 +65,7 @@
     q16: ["The Challenge", "Blackrock Depths · Ring of the Law", "Place the banner while High Justice Grimstone sentences you; kill Theldren and the gladiators; take the amulet to Anthion"],
     q17: ["Anthion's Parting Words", "Anthion", "T0 Feet + T0 Legs + T0 Shoulders", ],
     q18: ["Bodley's Unfortunate Fate", "Blackrock Spire entrance", "Ghost revealer → Bodley's ghost"],
-    q19: ["Three Kings of Flame", "Blackrock Depths · Blackrock Spire · Duke of Cynders (Silithus)", "Incendicite of Incendius (BRD) + Ember of Emberseer (BRS) + Cinder of Cynders + Hallowed Brazier (Argent Dawn, Honored)"],
+    q19: ["Three Kings of Flame", "Blackrock Depths · Blackrock Spire · Executor Asharell (Burning Steppes)", "Incendicite of Incendius (BRD) + Ember of Emberseer (BRS) + Ash of Asharell + Hallowed Brazier (Argent Dawn, Honored)"],
     q20: ["Components of Importance (1)", "{w1}", "{c1}"],
     q21: ["The Left Piece of Lord Valthalak's Amulet", "{s1}", "Brazier of Beckoning → summon the spirit and kill it"],
     q22: ["I See Alcaz Island In Your Future...", "Alcaz Island · Dustwallow Marsh", "20 Bloodkelp"],
@@ -141,7 +141,7 @@
   window.TIER_SOURCES = N.sources;
 
   /* ============ textes de quêtes (T0.5) ============ */
-  const MANUAL_R = { "Cendre d’Asharell": "Cinder of Cynders", "Brassards rochenoires": "Blackrock Bracers" };
+  const MANUAL_R = { "Cendre d’Asharell": "Ash of Asharell", "Brassards rochenoires": "Blackrock Bracers" };
   const fixLine = x => x.replace(/^(.+?)( x \d+)?$/, (m, a, b) => (MANUAL_R[a] || a) + (b || ""));
   const walk = o => {
     if (!o || typeof o !== "object") return;

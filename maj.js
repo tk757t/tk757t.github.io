@@ -2,6 +2,47 @@
 // Pour ajouter une MaJ : ajouter un objet EN HAUT de la liste. Texte traduit et résumé à partir du journal officiel Blizzard.
 window.WOW_SRC = "https://worldofwarcraft.blizzard.com/en-us/news/24315281";
 window.WOW_UPDATES = [
+  { date: "1er décembre 2026", tag: "Correctifs", s: [
+    ["Classes — général", [
+      "Endurance : chaque point au-delà de 20 donne 15 points de vie (au lieu de 10).",
+      "Bandages, nourriture et potions de soins (rajeunissement et potions décolorées comprises) rendent 25 % de vie en plus. Les boissons rendent 25 % de mana en plus.",
+      "Note des développeurs : environ +25 % de vie pour un personnage en montée de niveau, et environ +35 % au niveau 60 en équipement de donjon ou d'Honneur. Les ennemis tapent plus fort en contrepartie (voir Donjons et Monstres)."]],
+    ["Classes — détails", [
+      "Druide : Rugissement démoralisant marque bien les cibles pour le druide. Farouche : Charge farouche (félin) ne brise plus Rôder quand le chemin ou la ligne de vue manque.",
+      "Mage Arcanes : Éclair de givrefeu ne profite plus deux fois des charges de Déflagration des Arcanes ; Blizzard ne tire plus Idées claires aux rangs inférieurs ni deux fois au rang max. Feu : deux Explosions pyrotechniques à la suite ne profitent plus de Réchauffement. Givre : Doigts de givre est tiré une fois par vague de Blizzard (et non par cible touchée).",
+      "Prêtre : Pierre d'âme fonctionne avec Esprit de rédemption (la résurrection est disponible quand il se termine). Focalisation de l'ombre augmente les chances de toucher de Brûlure de mana.",
+      "Voleur : Hack and Slash se réapplique après une résurrection en champ de bataille. Assommer ne fait plus monter la compétence d'arme.",
+      "Chaman : le Totem Furie-des-vents donne bien sa puissance d'attaque.",
+      "Démoniste : la Succube et l'Incube ont la bonne chance de critique des sorts. Affliction : Wrack n'est plus ajouté aux barres d'action. Démonologie : Sacrifice démoniaque n'est plus perdu à la connexion avec un familier de Pacte démoniaque. Destruction : Fléau du chaos (Bane of Havoc) ne s'arrête plus en changeant de cible ou quand la cible disparaît."]],
+    ["Donjons", [
+      "Les ennemis des donjons de niveau 50 et plus font 10 % de dégâts en plus (les donjons plus bas ne changent pas).",
+      "Blackmaw Hold : les Gueule-Noire et Legashi de l'extérieur abandonnent la poursuite à une distance raisonnable.",
+      "Cité de Dalaran : le levier de la grille des égouts ne reste plus inactif longtemps.",
+      "Hache-Tripes : Immol'thar et Tsu'zee réapparaissent bien après une remise à zéro.",
+      "Site de fouilles des Paluns (Excavation Site: Wetlands) : l'effet Pourriture de Muculet est réduit.",
+      "Scholomance : Cliquettripes (Rattlegore) réapparaît bien après une remise à zéro.",
+      "Stratholme : Timmy le Cruel et Ramstein le Gorgé réapparaissent bien ; les grilles et portes se ferment et s'ouvrent avec le combat du baron Rivendare ; le butin de Jarien et Sothos va au groupe (et non plus à celui qui ouvre le coffre)."]],
+    ["Monstres & PNJ", [
+      "Tous les ennemis du monde extérieur font 20 % de dégâts en plus.",
+      "Sommet de l'Éternité : la Protection de Blackthorne des Cultistes de Blackthorne ne se dissipe plus par une dissipation ordinaire et réduit bien les dégâts subis.",
+      "L'Exécuteur Asharell ne disparaît plus aussitôt tué.",
+      "Furze ne peut plus être attaqué (il donne une quête aux joueurs Amicaux avec les Grumegueules)."]],
+    ["Objets", [
+      "Le Cordon du magicien (acheté en Undermine Reals) est disponible pour les prêtres et les démonistes.",
+      "L'Anneau de Don Rodrigo n'est plus réservé à une classe ; il partage une catégorie unique avec l'Anneau de Don Julio (un seul des deux équipé).",
+      "Le Plated Armorfish n'a plus son armure multipliée en forme d'ours.",
+      "Certains saignements d'objets (Barman Shanker…) ne tiennent plus compte de l'armure de la cible."]],
+    ["JcJ", [
+      "Mêmes changements d'Endurance, de soins et de boissons que pour les classes : Blizzard veut réduire les morts trop rapides sous les rafales de dégâts, d'autres changements suivront.",
+      "Mage : Pouvoir glacial (Frigid Power) est de la Magie et peut être dissipé."]],
+    ["Métiers", [
+      "Cuisine : Pincer Bites et Skywall Souffle demandent des Épices douces (au lieu de farine simple) ; le Skywall Souffle ne demande plus qu'un Petit œuf.",
+      "Ingénierie : les plans SAF-T Tabs et SAF-T Copper Bomb demandent bien de l'Étoffe de lin (et non une Cape en lin)."]],
+    ["Races", ["Mort-vivant : Toucher de la tombe ne se déclenche plus sur une cible sous contrôle cassable ou immobilisée (Nova de givre…)."]],
+    ["Quêtes", [
+      "Tanaris : la Source d'énergie du modèle 4711-FTZ disparaît des sacs après « Tanaris Field Sampling ».",
+      "Marécage d'Âprefange : on peut de nouveau espionner Jaina dans « The Return of the King? »."]]
+  ]},
   { date: "25 novembre 2026", tag: "Correctifs", s: [
     ["Classes — Druide", [
       "Ouragan porte bien son dernier coup.",

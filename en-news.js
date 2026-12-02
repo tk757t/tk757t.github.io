@@ -65,6 +65,47 @@
   });
 
   const MAJ = {
+    "1er décembre 2026": ["December 1, 2026", "Hotfixes", [
+      ["Classes — general", [
+        "Stamina: each point above 20 gives 15 health (instead of 10).",
+        "Bandages, food and healing potions (rejuvenation and discolored potions included) restore 25% more health. Drinks restore 25% more mana.",
+        "Developers' note: about +25% health while leveling, and about +35% at level 60 in dungeon or Honor gear. Enemies hit harder in return (see Dungeons and Monsters)."]],
+      ["Classes — details", [
+        "Druid: Demoralizing Roar now taps its targets for the druid. Feral: Feral Charge (Cat) no longer breaks Prowl when there is no path or line of sight.",
+        "Arcane Mage: Frostfire Bolt no longer benefits twice from Arcane Blast stacks; Blizzard no longer rolls Clearcasting at lower ranks or twice at max rank. Fire: back-to-back Pyroblasts no longer benefit from Heating Up. Frost: Fingers of Frost rolls once per Blizzard wave (not per target hit).",
+        "Priest: Soulstone works with Spirit of Redemption (resurrection is available when it ends). Shadow Focus increases the chance for Mana Burn to land.",
+        "Rogue: Hack and Slash is reapplied after resurrecting in a battleground. Sap no longer raises weapon skill.",
+        "Shaman: Windfury Totem now grants its attack power.",
+        "Warlock: Succubus and Incubus have the correct spell critical strike chance. Affliction: Wrack is no longer pushed to action bars. Demonology: Demonic Sacrifice is no longer lost on login with a Demonic Pact pet. Destruction: Bane of Havoc no longer fails when changing target or when the target despawns."]],
+      ["Dungeons", [
+        "Enemies in level 50+ dungeons deal 10% more damage (lower dungeons are unchanged).",
+        "Blackmaw Hold: Blackmaw and Legashi creatures outside now leash at a reasonable distance.",
+        "City of Dalaran: the sewer grate lever no longer stays inactive for long periods.",
+        "Dire Maul: Immol'thar and Tsu'zee now respawn on reset.",
+        "Excavation Site: Wetlands: Muculet Rot effect reduced.",
+        "Scholomance: Rattlegore now respawns on reset.",
+        "Stratholme: Timmy the Cruel and Ramstein the Gorger now respawn; gates and doors close and open with Baron Rivendare's combat; loot from Jarien and Sothos goes to the party (no longer to whoever opens the chest)."]],
+      ["Monsters & NPCs", [
+        "All outdoor world enemies deal 20% more damage.",
+        "Summit of Eternity: Blackthorne's Ward (Blackthorne Cultists) can no longer be removed by ordinary dispels and now reduces damage taken.",
+        "Executor Asharell no longer despawns right after being killed.",
+        "Furze can no longer be attacked (he has a quest for players Friendly with Timbermaw Hold)."]],
+      ["Items", [
+        "The Magician's Cord (bought with Undermine Reals) is available to priests and warlocks.",
+        "Don Rodrigo's Band is no longer class restricted; it shares a unique category with Don Julio's Band (only one of the two equipped).",
+        "The Plated Armorfish no longer has its armor multiplied in bear forms.",
+        "Some item bleeds (Barman Shanker…) no longer take the target's armor into account."]],
+      ["PvP", [
+        "Same Stamina, healing and drink changes as for classes: Blizzard wants fewer instant deaths to burst damage, more changes will follow.",
+        "Mage: Frigid Power is now Magic and can be dispelled."]],
+      ["Professions", [
+        "Cooking: Pincer Bites and Skywall Souffle need Mild Spices (instead of Simple Flour); Skywall Souffle needs only one Small Egg.",
+        "Engineering: the SAF-T Tabs and SAF-T Copper Bomb patterns now need Linen Cloth (not a Linen Cloak)."]],
+      ["Races", ["Undead: Touch of the Grave no longer triggers on targets under breakable crowd control or roots (Frost Nova…)."]],
+      ["Quests", [
+        "Tanaris: the Model 4711-FTZ Power Source is removed from bags after “Tanaris Field Sampling”.",
+        "Dustwallow Marsh: you can spy on Jaina again in “The Return of the King?”."]],
+    ]],
     "25 novembre 2026": ["November 25, 2026", "Hotfixes", [
       ["Classes — Druid", [
         "Hurricane now deals its last hit.",
